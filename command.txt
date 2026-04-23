@@ -1,0 +1,256 @@
+Here is your **complete correct sequence (clean + real-world flow)** with what each command does 👇
+
+---
+
+# 🚀 1. Initialize project
+
+```bash
+npm init -y
+```
+
+### 👉 What it does:
+
+* Creates `package.json`
+* Sets default Node project configuration
+* Adds basic scripts + metadata
+
+---
+
+# ⚙️ 2. Install TypeScript development tools
+
+```bash
+npm i typescript tsx @types/node --save-dev
+```
+
+### 👉 What it does:
+
+* `typescript` → enables TypeScript support
+* `tsx` → runs TS files directly (no compile needed)
+* `@types/node` → TypeScript definitions for Node.js
+
+---
+
+# 🧾 3. Initialize TypeScript config
+
+```bash
+npx tsc --init
+```
+
+### 👉 What it does:
+
+* Creates `tsconfig.json`
+* Controls TypeScript compiler settings
+
+---
+
+# 🧠 4. Install Prisma (dev tools)
+
+```bash
+npm i prisma @types/pg --save-dev
+```
+
+### 👉 What it does:
+
+* `prisma` → Prisma CLI (for schema, migrations)
+* `@types/pg` → TypeScript types for PostgreSQL driver
+
+---
+
+# 🔌 5. Install Prisma runtime dependencies
+
+```bash
+npm i @prisma/client @prisma/adapter-pg pg dotenv
+```
+
+### 👉 What it does:
+
+* `@prisma/client` → generated DB client (used in code)
+* `pg` → PostgreSQL driver
+* `dotenv` → loads environment variables
+* `adapter-pg` → Prisma Postgres adapter support
+
+---
+
+# 🏗️ 6. Initialize Prisma project
+
+```bash
+npx prisma init
+```
+
+### 👉 What it does:
+
+Creates:
+
+```
+prisma/
+  schema.prisma
+.env
+prisma.config.ts
+```
+
+* `schema.prisma` → defines database models
+* `.env` → stores DATABASE_URL
+
+---
+
+# 🗄️ 7. Create database + first migration
+
+```bash
+npx prisma migrate dev --name initial_migration
+```
+
+### 👉 What it does:
+
+* Creates database (if not exists)
+* Creates tables from `schema.prisma`
+* Generates migration files
+* Syncs DB with schema
+
+---
+
+# ⚡ 8. Generate Prisma Client
+
+```bash
+npx prisma generate
+```
+
+### 👉 What it does:
+
+* Generates `prisma client`
+* Lets you use:
+
+  ```js
+  prisma.user.findMany()
+  ```
+
+---
+
+# 📁 9. Create project structure
+
+```bash
+mkdir src
+cd src
+new-item index.ts, server.ts
+```
+
+### 👉 What it does:
+
+* Creates source folder
+* `server.ts` → Express app logic
+* `index.ts` → entry point (server start)
+
+---
+
+# 🌐 10. Install Express + middleware
+
+```bash
+npm i express cors morgan
+```
+
+### 👉 What it does:
+
+* `express` → backend framework
+* `cors` → allows frontend requests
+* `morgan` → logs HTTP requests
+
+---
+
+# 🛠️ 11. Install nodemon (dev server)
+
+```bash
+npm i nodemon
+```
+
+### 👉 What it does:
+
+* Auto restarts server when code changes
+
+---
+
+# 🧩 12. Install TypeScript types for Express tools
+
+```bash
+npm i --save-dev @types/express @types/cors @types/morgan
+```
+
+### 👉 What it does:
+
+* Adds TypeScript support for these libraries
+
+---
+
+# ▶️ 13. Run project (your working command)
+
+```bash
+npx tsx src/index.ts
+```
+
+### 👉 What it does:
+
+* Runs TypeScript directly
+* Starts Express server
+* No build step needed
+
+---
+
+# ❌ Why your nodemon error happened
+
+You ran:
+
+```bash
+nodemon index.js
+```
+
+But:
+
+* You are using **TypeScript**
+* Your file is **src/index.ts**, not index.js
+
+So Node looked for:
+
+```
+index.js ❌ (doesn’t exist)
+```
+
+---
+
+# ✔ Correct dev scripts (IMPORTANT)
+
+Add this in `package.json`:
+
+```json
+"scripts": {
+  "dev": "tsx src/index.ts"
+}
+```
+
+Then run:
+
+```bash
+npm run dev
+```
+
+---
+
+🐳 docker compose up -d — what it means
+
+This command is used to start all services defined in a docker-compose.yml file (like PostgreSQL, Redis, etc.) in the background. (Postgres DB)
+
+
+Final Step to see DB
+
+npx prisma studio --config ./prisma.config.ts
+
+👉 1. npx prisma studio
+Starts Prisma Studio
+A web UI to view and edit your database
+Like a mini “admin panel” for PostgreSQL
+👉 2. --config ./prisma.config.ts
+Tells Prisma where your config file is
+
+Instead of default config, it uses:
+
+prisma.config.ts
+🧠 Simple meaning
+
+👉 “Open my database in a browser so I can see and edit tables easily”
